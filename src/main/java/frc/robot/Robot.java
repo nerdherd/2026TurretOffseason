@@ -14,6 +14,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import dev.doglog.DogLog;
 import dev.doglog.DogLogOptions;
 import frc.robot.Constants.HoodConstants;
+import frc.robot.Constants.TurretSwivelConstants;
 import frc.robot.util.nerd_logging.NerdLog;
 
 import org.wpilib.command2.Command;
@@ -39,7 +40,7 @@ public class Robot extends TimedRobot {
         // autonomous chooser on the dashboard.
         m_robotContainer = new RobotContainer();
         HoodConstants.kHoodCANcoder.getConfigurator().apply(HoodConstants.kCANcoderConfiguration);
-
+        TurretSwivelConstants.kTurretCANDi.getConfigurator().apply(TurretSwivelConstants.kCANdiConfiguration);
         DogLog.setOptions(new DogLogOptions()
             .withCaptureConsole(true)
             .withCaptureDs(true)

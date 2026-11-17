@@ -333,7 +333,7 @@ public final class Constants {
     private static final FeedbackConfigs kFeedbackConfigs = 
       new FeedbackConfigs()
         .withFeedbackRemoteSensorID(kCANdiID)
-        .withFeedbackSensorSource(FeedbackSensorSourceValue.RemoteCANdiQuadrature)
+        .withFeedbackSensorSource(FeedbackSensorSourceValue.RemoteCANdiPWM1)
         .withFeedbackRotorOffset(0.0)
         .withSensorToMechanismRatio(-200/18)
       ;
@@ -354,8 +354,8 @@ public final class Constants {
       .setMaxVelocityTolerance(3)
       .setRelativePosition(kTurretSwivelRelativePosition); 
 
-    // public static CANdi kTurretCANdi = TemplateSubsystem.getCANdi(kCANdiID);
-    // public static final CANdiConfiguration kCANdiConfiguration = new CANdiConfiguration();
+    public static final CANdi kTurretCANDi = new CANdi(kCANdiID, new CANBus("can_s1"));
+    public static final CANdiConfiguration kCANdiConfiguration = new CANdiConfiguration();
     
   }
 
@@ -521,9 +521,9 @@ public static final class ShooterConstants {
     public static final Slot0Configs kSlot0Configs = 
       new Slot0Configs()
       //TODO
-        .withKP(0.25)
+        .withKP(0.2)
         .withKI(0.0)
-        .withKD(0.01)
+        .withKD(0.05)
         .withKS(0.5)
         .withKV(0.3164);
         
@@ -556,8 +556,8 @@ public static final class ShooterConstants {
         .withCurrentLimits(kCurrentLimitsConfigs)
         .withFeedback(kFeedbackConfigs);
     
-    public static final double kUpPos = 0.3; 
-    public static final double kDownPos = 0.0; // chnage later
+    public static final double kUpPos = 1.79; 
+    public static final double kDownPos = 1.0; // chnage later
 
     public static final LInTable kHoodTable = new LInTable(
       new double[] {},
@@ -568,9 +568,7 @@ public static final class ShooterConstants {
     public static final MagnetSensorConfigs kMagnetConfiguration = 
       new MagnetSensorConfigs()
         .withSensorDirection(SensorDirectionValue.Clockwise_Positive)
-        .withAbsoluteSensorDiscontinuityPoint(1.0)
-        .withMagnetOffset(1.0); //TODO change to real values
-
+        .withAbsoluteSensorDiscontinuityPoint(1.0);
     //public static CANcoder kHoodCANcoder= TemplateSubsystem.getCANcoder(kCANcoderID);
     public static final CANcoderConfiguration kCANcoderConfiguration = new CANcoderConfiguration().withMagnetSensor(kMagnetConfiguration);
 
@@ -734,7 +732,7 @@ public static final class ShooterConstants {
         new TemplateSubsystem(
           "Roller Floor", 
           RollerFloor.kMotor1ID, 
-          SubsystemMode.VELOCITY, 
+          SubsystemMode.VOLTAGE, 
           0.0, 
         useConveyorBelt)
         .configureMotors(RollerFloor.kSubsystemConfiguration);
@@ -745,11 +743,11 @@ public static final class ShooterConstants {
           "Hood", 
           HoodConstants.kMotor1ID, 
           SubsystemMode.POSITION,
-          0.0, 
+          1.0, 
           useHood)
         .configureMotors(HoodConstants.kSubsystemConfiguration);
       public static void init() {
-        // TurretSwivelConstants.kTurretCANdi.getConfigurator().apply(TurretSwivelConstants.kCANdiConfiguration);
+        //TurretSwivelConstants.kTurretCANdi.getConfigurator().apply(TurretSwivelConstants.kCANdiConfiguration);
         // HoodConstants.kHoodCANcoder.getConfigurator().apply(HoodConstants.kCANcoderConfiguration);
       }
   }
