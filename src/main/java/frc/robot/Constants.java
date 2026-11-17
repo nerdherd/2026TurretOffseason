@@ -27,6 +27,8 @@ import com.ctre.phoenix6.signals.*;
 import com.limelightvision.Limelight;
 import com.limelightvision.PoseEstimateConfig;
 import com.pathplanner.lib.config.PIDConstants;
+import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
+
 
 import frc.robot.Constants.SwerveDriveConstants.FieldPositions;
 import frc.robot.subsystems.TurretSwivel.TurretSwivel;
@@ -310,11 +312,11 @@ public final class Constants {
 
     private static final Slot0Configs kSlot0Configs = 
       new Slot0Configs()
-        .withKP(8)
+        .withKP(30)
         .withKI(0)
-        .withKD(0)
-        .withKV(0.228)
-        .withKS(0.5);
+        .withKD(0.0)
+        .withKV(0.27)
+        .withKS(0.55);
 
     public static final MotorOutputConfigs kMotorOutputConfigs = 
       new MotorOutputConfigs()
@@ -517,16 +519,22 @@ public static final class ShooterConstants {
 
   public static final class HoodConstants {
     public static final int kMotor1ID = 37;
-    public static final int kCANcoderID = 40; // TODO change to the actual ID
+    public static final int kCANcoderID = 40; // TODO change to the actual ID4
+    public static final double kUpPos = 0.77; 
+    public static final double kDownPos = 0.0; // chnage later
+    public static final SoftwareLimitSwitchConfigs kSoftwareLimitSwitchConfigs = new SoftwareLimitSwitchConfigs()
+      .withForwardSoftLimitThreshold(kUpPos)
+      .withForwardSoftLimitEnable(true)
+      .withReverseSoftLimitThreshold(kDownPos)
+      .withReverseSoftLimitEnable(true);
     public static final Slot0Configs kSlot0Configs = 
       new Slot0Configs()
       //TODO
         .withKP(0.2)
         .withKI(0.0)
         .withKD(0.05)
-        .withKS(0.5)
+        .withKS(0.4)
         .withKV(0.3164);
-        
     public static final MotorOutputConfigs kMotorOutputConfigs = 
       new MotorOutputConfigs()
         .withInverted(InvertedValue.CounterClockwise_Positive)
@@ -554,10 +562,9 @@ public static final class ShooterConstants {
         .withMotorOutput(kMotorOutputConfigs)
         .withMotionMagic(kMotionMagicConfigs)
         .withCurrentLimits(kCurrentLimitsConfigs)
+        .withSoftwareLimitSwitch(kSoftwareLimitSwitchConfigs)
         .withFeedback(kFeedbackConfigs);
     
-    public static final double kUpPos = 1.79; 
-    public static final double kDownPos = 1.0; // chnage later
 
     public static final LInTable kHoodTable = new LInTable(
       new double[] {},
@@ -743,7 +750,7 @@ public static final class ShooterConstants {
           "Hood", 
           HoodConstants.kMotor1ID, 
           SubsystemMode.POSITION,
-          1.0, 
+          0.0, 
           useHood)
         .configureMotors(HoodConstants.kSubsystemConfiguration);
       public static void init() {
