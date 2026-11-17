@@ -15,6 +15,8 @@ import dev.doglog.DogLog;
 import org.wpilib.hardware.power.PowerDistribution.ModuleType;
 import org.wpilib.math.geometry.Translation2d;
 
+import static frc.robot.Constants.Subsystems.intakeSlide;
+
 import java.util.NoSuchElementException;
 
 import org.wpilib.command2.Command;
@@ -32,6 +34,7 @@ import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.NerdDrivetrain;
 import frc.robot.subsystems.SuperSystem;
 import frc.robot.subsystems.SuperSystem.HoodMode;
+import frc.robot.subsystems.SuperSystem.IntakeRollerMode;
 import frc.robot.subsystems.SuperSystem.IntakeSlideMode;
 import frc.robot.subsystems.TurretSwivel.TurretSwivel;
 import frc.robot.util.nerd_controller.Controller;
@@ -98,22 +101,22 @@ public class RobotContainer {
         swerveDrive.removeDefaultCommand();
     }
 
+    TunableDouble speedTuner = TunableDouble.create();
+    TunableDouble hoodTuner = TunableDouble.create();
+    TunableDouble swivelTuner = TunableDouble.create();
     public void configureBindings_teleop() {
         configureDriverBindings_teleop();
         configureOperatorBindings_teleop();
 
-        TunableDouble speedTuner = TunableDouble.create();
-        Tunables.publish("Test/speed", speedTuner);
         testController.triggerRight()
             .whileTrue(Commands.run(() -> Subsystems.shooter.setDesiredValue(NerdyMath.clamp(speedTuner.get(), 0.0, 55.0)), Subsystems.shooter));
-        
-        TunableDouble hoodTuner = TunableDouble.create();
-        Tunables.publish("Test/hood", hoodTuner);
+        testController.dpadDown()
+            .onTrue(superSystem.setIntakeSlideCommand(IntakeSlideMode.IN));
+        testController.dpadUp()
+            .onTrue(superSystem.setIntakeSlideCommand(IntakeSlideMode.OUT));
         testController.triggerLeft()
             .whileTrue(Commands.run(() -> Subsystems.hood.setDesiredValue(NerdyMath.clamp(hoodTuner.get(), HoodConstants.kDownPos, HoodConstants.kUpPos)), Subsystems.hood));
         
-        TunableDouble swivelTuner = TunableDouble.create();
-        Tunables.publish("Test/swivel", swivelTuner);
         testController.buttonRight()
             .onTrue(Commands.runOnce(() -> Subsystems.turretSwivel.goToAngle(swivelTuner.get())));
         testController.buttonLeft()
@@ -212,6 +215,10 @@ public class RobotContainer {
 
     public Tunable<String> printLog = null;
     public void initializeLogging() {
+        Tunables.publish("Test/speed", speedTuner);
+        Tunables.publish("Test/hood", hoodTuner);
+        Tunables.publish("Test/swivel", swivelTuner);
+
         if (printLog == null) printLog = DogLog.tunable("Print", "", (value) -> NerdLog.reportInfo("" + value));
         NerdLog.logData(
             "Robot/PDP", 

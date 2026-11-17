@@ -205,6 +205,7 @@ public class TemplateSubsystem extends SubsystemBase implements Reportable {
 	private static TalonFX getMotor(int id) {
 		TalonFX motor;
 		if (id == 45) return new TalonFX(id, new CANBus("can_s1"));
+		if (id == 35 || id == 36) return new TalonFX(id, new CANBus("can_s4"));
 		for (int i=0; i<5; i++) {
 			motor = new TalonFX(id, new CANBus("can_s" + i));
 			NerdLog.reportInfo("Trying CANBus " + i);

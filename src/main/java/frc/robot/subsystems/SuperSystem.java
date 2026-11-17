@@ -231,7 +231,7 @@ public class SuperSystem extends SuperSystemBase {
      * @see {@link AgitateMode}
      */
     public void startIndexing() {
-        AgitateMode mode = AgitateMode.COMPRESS;
+        AgitateMode mode = AgitateMode.JIMMY;
 
         setRollerFloor(RollerFloorMode.IN);
         setConveyorBelt(ConveyorBeltMode.IN);
@@ -343,9 +343,11 @@ public class SuperSystem extends SuperSystemBase {
                     startIndexing();
                     if (!wasShooting) { startShootTime = MathSharedStore.getTimestamp(); wasShooting = true; }
                 } else {
-                    hood.setDesiredValue(0.0);
-                    shooter.setDesiredValue(0.0);
-                    stopIndexing();
+                    if (wasShooting) {
+                        setHood(HoodMode.LOW);
+                        shooter.setDesiredValue(0.0);
+                        stopIndexing();
+                    }
                     wasShooting = false;
                 };
             }, 

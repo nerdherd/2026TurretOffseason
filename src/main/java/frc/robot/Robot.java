@@ -143,7 +143,7 @@ public class Robot extends TimedRobot {
     @Override
     public void utilityInit() {
         CommandScheduler.getInstance().cancelAll();
-        m_robotContainer.swerveDrive.setBrake(false);
+        m_robotContainer.swerveDrive.setBrake(true);
         
         if (Constants.USE_SUBSYSTEMS) {
         m_robotContainer.superSystem.setNeutralMode(NeutralModeValue.Coast);

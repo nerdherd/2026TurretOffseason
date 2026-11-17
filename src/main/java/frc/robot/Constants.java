@@ -186,7 +186,7 @@ public final class Constants {
     
     @SuppressWarnings("resource") //Limelight objects implement AutoClosable and the compiler hates method chaining but its fine
     public static Limelight kLimelightMain = new Limelight(
-      "limelight-main", //TODO: name it right
+      "limelight-alpha", //TODO: name it right
       kLimelightMainZeroPosition
     ).withPoseEstimateConfig_MT1(mt1Config)
     .withPoseEstimateConfig_MT2(mt2Config);
@@ -334,8 +334,8 @@ public final class Constants {
       new FeedbackConfigs()
         .withFeedbackRemoteSensorID(kCANdiID)
         .withFeedbackSensorSource(FeedbackSensorSourceValue.RemoteCANdiQuadrature)
-        .withFeedbackRotorOffset(0.01)
-        .withSensorToMechanismRatio(-200.0/18.0)
+        .withFeedbackRotorOffset(0.0)
+        .withSensorToMechanismRatio(-200/18)
       ;
 
     public static final TalonFXConfiguration kSubsystemConfiguration = 
@@ -556,7 +556,7 @@ public static final class ShooterConstants {
         .withCurrentLimits(kCurrentLimitsConfigs)
         .withFeedback(kFeedbackConfigs);
     
-    public static final double kUpPos = 0.77; 
+    public static final double kUpPos = 0.3; 
     public static final double kDownPos = 0.0; // chnage later
 
     public static final LInTable kHoodTable = new LInTable(
@@ -569,7 +569,7 @@ public static final class ShooterConstants {
       new MagnetSensorConfigs()
         .withSensorDirection(SensorDirectionValue.Clockwise_Positive)
         .withAbsoluteSensorDiscontinuityPoint(1.0)
-        .withMagnetOffset(-0.75); //TODO change to real values
+        .withMagnetOffset(1.0); //TODO change to real values
 
     //public static CANcoder kHoodCANcoder= TemplateSubsystem.getCANcoder(kCANcoderID);
     public static final CANcoderConfiguration kCANcoderConfiguration = new CANcoderConfiguration().withMagnetSensor(kMagnetConfiguration);
@@ -724,7 +724,7 @@ public static final class ShooterConstants {
         new TemplateSubsystem(
           "Conveyor Belt", 
           ConveyorBeltConstants.kMotor1ID, 
-          SubsystemMode.VELOCITY, 
+          SubsystemMode.VOLTAGE,
           0.0, 
         useConveyorBelt)
         .configureMotors(ConveyorBeltConstants.kSubsystemConfiguration);
