@@ -64,8 +64,8 @@ public class SuperSystem extends SuperSystemBase {
     public enum IntakeRollerMode{INTAKE, OUTTAKE, STOP};
     public void setIntakeRoller(IntakeRollerMode mode) {
         switch(mode) {
-            case INTAKE:    intakeRoller.setDesiredValue(8); break;
-            case OUTTAKE:   intakeRoller.setDesiredValue(-5); break;
+            case INTAKE:    intakeRoller.setDesiredValue(-8); break;
+            case OUTTAKE:   intakeRoller.setDesiredValue(5); break;
             case STOP: default: intakeRoller.setDesiredValue(0); break;
         }
     }
@@ -81,7 +81,7 @@ public class SuperSystem extends SuperSystemBase {
     public enum RollerFloorMode {IN, OUT, STOP};
     public void setRollerFloor(RollerFloorMode mode) {
         switch(mode) {
-            case IN:        rollerFloor.setDesiredValue(8); break;
+            case IN:        rollerFloor.setDesiredValue(5); break;
             case OUT:       rollerFloor.setDesiredValue(-8); break;
             case STOP: default: rollerFloor.setDesiredValue(0); break;
         }
@@ -233,6 +233,7 @@ public class SuperSystem extends SuperSystemBase {
     public void startIndexing() {
         AgitateMode mode = AgitateMode.JIMMY;
 
+
         setRollerFloor(RollerFloorMode.IN);
         setConveyorBelt(ConveyorBeltMode.IN);
         setThroat(ThroatMode.IN);
@@ -242,8 +243,8 @@ public class SuperSystem extends SuperSystemBase {
             }
             case JIMMY -> {
                 double val = NerdyMath.posMod(MathSharedStore.getTimestamp() - startShootTime, 0.7);
-                if (val <= 0.5) setIntakeSlide(IntakeSlideMode.IN);
-                else if (val <= 0.7) setIntakeSlide(IntakeSlideMode.OUT);
+                if (val <= 0.4) setIntakeSlide(IntakeSlideMode.IN);
+                else if (val <= 0.85) setIntakeSlide(IntakeSlideMode.OUT);
                 else setIntakeSlide(IntakeSlideMode.STOP);
             }
         }

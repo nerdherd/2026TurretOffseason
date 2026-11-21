@@ -122,8 +122,8 @@ public class RobotContainer {
         testController.buttonLeft()
             .onTrue(Commands.runOnce(() -> Subsystems.turretSwivel.goToAngle(TurretSwivel.getRobotRelativeAngle(swerveDrive.getSwerveHeadingDegrees(), swivelTuner.get()))));
 
-        testController.bumperRight()
-            .whileTrue(superSystem.startIndexingCommand());
+        // testController.bumperRight()
+            // .whileTrue(superSystem.startIndexingCommand());
         testController.bumperLeft()
             .whileTrue(superSystem.lookAtPointCommand(FieldPositions.HUB_CENTER.get()));
     }
@@ -170,20 +170,22 @@ public class RobotContainer {
             );
             operatorController.bumperLeft()
                 .whileTrue(superSystem.startIntakingCommand());
-            operatorController.buttonRight()
-                .whileTrue(superSystem.startOuttakingCommand());
+            // operatorController.buttonRight()
+            //     .whileTrue(superSystem.startOuttakingCommand());
             operatorController.controllerLeft()
                 .onTrue(superSystem.setIntakeSlideCommand(IntakeSlideMode.HOLD));
             operatorController.controllerRight()
-                .onTrue(superSystem.setIntakeSlideCommand(IntakeSlideMode.IN))
+                .onTrue(superSystem.setIntakeSlideCommand(IntakeSlideMode.OUT))
                 .onFalse(superSystem.setIntakeSlideCommand(IntakeSlideMode.STOP));
             operatorController.buttonLeft()
                 .onTrue(Subsystems.shooter.setDesiredValueCommand(45))
                 .onFalse(superSystem.stopFlywheelCommand());
             operatorController.triggerLeft()
-                .onTrue(Subsystems.shooter.setDesiredValueCommand(37))
+                .onTrue(Subsystems.shooter.setDesiredValueCommand(60))
                 .onFalse(superSystem.stopFlywheelCommand());
-            operatorController.dpadUp()
+            operatorController.bumperRight()
+                .whileTrue(superSystem.startIndexingCommand());
+                operatorController.dpadUp()
                 .onTrue(superSystem.setHoodCommand(HoodMode.HIGH))
                 .onFalse(superSystem.setHoodCommand(HoodMode.LOW));
             operatorController.dpadDown()
