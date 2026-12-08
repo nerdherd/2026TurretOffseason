@@ -16,6 +16,7 @@ import com.ctre.phoenix6.configs.MagnetSensorConfigs;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.Slot0Configs;
+import com.ctre.phoenix6.configs.Slot1Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.CANdi;
@@ -530,10 +531,18 @@ public static final class ShooterConstants {
     public static final Slot0Configs kSlot0Configs = 
       new Slot0Configs()
       //TODO
+        .withKP(0.15)
+        .withKI(0.0)
+        .withKD(0.00)
+        .withKS(0.4)
+        .withKV(0.3164);
+    public static final Slot1Configs kSlot1Configs = 
+      new Slot1Configs()
+      //TODO
         .withKP(0.2)
         .withKI(0.0)
         .withKD(0.05)
-        .withKS(0.4)
+        .withKS(0.3)
         .withKV(0.3164);
     public static final MotorOutputConfigs kMotorOutputConfigs = 
       new MotorOutputConfigs()
@@ -575,7 +584,7 @@ public static final class ShooterConstants {
     public static final MagnetSensorConfigs kMagnetConfiguration = 
       new MagnetSensorConfigs()
         .withSensorDirection(SensorDirectionValue.Clockwise_Positive)
-        .withAbsoluteSensorDiscontinuityPoint(1.0);
+        .withAbsoluteSensorDiscontinuityPoint(0.5);
     //public static CANcoder kHoodCANcoder= TemplateSubsystem.getCANcoder(kCANcoderID);
     public static final CANcoderConfiguration kCANcoderConfiguration = new CANcoderConfiguration().withMagnetSensor(kMagnetConfiguration);
 
