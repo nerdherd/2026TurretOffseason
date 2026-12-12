@@ -487,8 +487,12 @@ public class SuperSystem extends SuperSystemBase {
      * @return continuous 
      * @see {@link #lookAtPointCommand(Pose2d)}
      */
-    public Command lookAtHubCommand() {
+    public Command Command() {
         return lookAtPointCommand(FieldPositions.HUB_CENTER.get());
+    }
+    public double getHubDistance() {
+        Pose2d hub = FieldPositions.HUB_CENTER.get();
+        return swerveDrivetrain.getLookAheadPose(ShooterConstants.kLookAheadFactor).getTranslation().getDistance(hub.getTranslation());
     }
 
     
@@ -564,5 +568,6 @@ public class SuperSystem extends SuperSystemBase {
     public void initializeLogging() {
         super.initializeLogging();
         NerdLog.logData(LoggingConstants.kSupersystemTab + "/Command Scheduler", CommandScheduler.getInstance(), LOG_LEVEL.ALL);
+        NerdLog.logNumber(LoggingConstants.kSupersystemTab + "/Hub Distance", () -> getHubDistance(), "m", LOG_LEVEL.MEDIUM);
     }
 }

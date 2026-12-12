@@ -189,11 +189,12 @@ public final class Constants {
     
     @SuppressWarnings("resource") //Limelight objects implement AutoClosable and the compiler hates method chaining but its fine
     public static Limelight kLimelightMain = new Limelight(
-      "limelight-alpha", //TODO: name it right
+      "limelight-alpha", 
       kLimelightMainZeroPosition
     ).withPoseEstimateConfig_MT1(mt1Config)
     .withPoseEstimateConfig_MT2(mt2Config);
   }
+  
   
   public static final class SwerveDriveConstants {
     //////////////////////////
@@ -266,7 +267,7 @@ public final class Constants {
  
     public static enum FieldPositions {
       // Add field positions
-      HUB_CENTER(4.626, 4.035, 0.0),
+      HUB_CENTER(4.626, 4.035, 180.0),
       DEPOT_PASSING(3.25,6.0,0.0),
       OUTPOST_PASSING(3.25,2.0,0.0);
 
@@ -508,7 +509,8 @@ public static final class ShooterConstants {
         .withMotorOutput(kMotorOutputConfigs)
         .withCurrentLimits(kCurrentLimitsConfigs);
     
-    public static final double kLookAheadFactor = 0.0; //TODO test this
+    public static final double 
+    kLookAheadFactor = 0.0; //TODO test this
 
     public static final LInTable kShooterTable = new LInTable(
       new double[] {},
